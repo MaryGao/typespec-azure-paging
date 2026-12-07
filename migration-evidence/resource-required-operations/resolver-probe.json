@@ -1,0 +1,453 @@
+{
+  "specsCommit": "1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea",
+  "candidateCommit": "be1f156b22993585a20e5dfd53a0c2648246a19c",
+  "ruleBuiltSha256": "3f4f1f4841f3a7192cd8f80b96c21b0eec0d4dd64be71774cc33ab99f96a1423",
+  "sourceHashesAndDiagnosticsMatch": true,
+  "results": [
+    {
+      "project": "eventhubs",
+      "version": "2026-01-01",
+      "reproducedFindings": [
+        "Tracked resource 'AuthorizationRule' must have a PUT operation for 2025-05-01-preview, 2026-01-01, 2026-07-01-preview.",
+        "Tracked resource 'AuthorizationRule' must have a PATCH operation for 2025-05-01-preview, 2026-01-01, 2026-07-01-preview."
+      ],
+      "resources": [
+        {
+          "model": "AuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdateAuthorizationRule",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "deleteAuthorizationRule",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/authorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "AuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "AuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdateAuthorizationRule",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "deleteAuthorizationRule",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.EventHub/namespaces/{namespaceName}/eventhubs/{eventHubName}/authorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "servicebus",
+      "version": "2026-01-01",
+      "reproducedFindings": [
+        "Tracked resource 'SBAuthorizationRule' must have a PUT operation for 2025-05-01-preview, 2026-01-01, 2026-07-01-preview.",
+        "Tracked resource 'SBAuthorizationRule' must have a PATCH operation for 2025-05-01-preview, 2026-01-01, 2026-07-01-preview."
+      ],
+      "resources": [
+        {
+          "model": "SBAuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/AuthorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/AuthorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdateAuthorizationRule",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/AuthorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "deleteAuthorizationRule",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/AuthorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "SBAuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/disasterRecoveryConfigs/{alias}/authorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "SBAuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdateAuthorizationRule",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "deleteAuthorizationRule",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/queues/{queueName}/authorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "SBAuthorizationRule",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "getAuthorizationRule",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdateAuthorizationRule",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "deleteAuthorizationRule",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ServiceBus/namespaces/{namespaceName}/topics/{topicName}/authorizationRules/{authorizationRuleName}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "recoveryservices",
+      "version": "2026-11-01",
+      "reproducedFindings": [
+        "Tracked resource 'Vault' must have a PATCH operation for 2025-02-01, 2025-08-01, 2026-01-01, 2026-02-01, 2026-03-31-preview, 2026-05-01, 2026-05-31-preview, 2026-07-01, 2026-08-31-preview, 2026-10-31-preview, 2026-11-01."
+      ],
+      "resources": [
+        {
+          "model": "Vault",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdate",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}"
+              }
+            ],
+            "update": [
+              {
+                "name": "update",
+                "verb": "patch",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "delete",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "Vault",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/certificates/{certificateName}",
+          "lifecycle": {
+            "createOrUpdate": [
+              {
+                "name": "create",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.RecoveryServices/vaults/{vaultName}/certificates/{certificateName}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "search",
+      "version": "2026-11-01",
+      "reproducedFindings": [
+        "Tracked resource 'SearchService' must have a PUT operation for 2025-05-01, 2026-03-01-preview, 2026-09-01-preview, 2026-11-01.",
+        "Tracked resource 'SearchService' must have a PATCH operation for 2025-05-01, 2026-03-01-preview, 2026-09-01-preview, 2026-11-01."
+      ],
+      "resources": [
+        {
+          "model": "SearchService",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdate",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}"
+              }
+            ],
+            "update": [
+              {
+                "name": "update",
+                "verb": "patch",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "delete",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "SearchService",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}",
+          "lifecycle": {
+            "createOrUpdate": [
+              {
+                "name": "create",
+                "verb": "post",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.Search/searchServices/{searchServiceName}/createQueryKey/{name}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "containerregistry",
+      "version": "2026-10-15-preview",
+      "reproducedFindings": [
+        "Tracked resource 'ExportPipeline' must have a PATCH operation for 2026-10-15-preview.",
+        "Tracked resource 'ImportPipeline' must have a PATCH operation for 2026-10-15-preview."
+      ],
+      "resources": [
+        {
+          "model": "ExportPipeline",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/exportPipelines/{exportPipelineName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/exportPipelines/{exportPipelineName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "create",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/exportPipelines/{exportPipelineName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "delete",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/exportPipelines/{exportPipelineName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "ImportPipeline",
+          "kind": "Proxy",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/importPipelines/{importPipelineName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/importPipelines/{importPipelineName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "create",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/importPipelines/{importPipelineName}"
+              }
+            ],
+            "delete": [
+              {
+                "name": "delete",
+                "verb": "delete",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.ContainerRegistry/registries/{registryName}/importPipelines/{importPipelineName}"
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "project": "healthcareapis",
+      "version": "2025-04-01-preview",
+      "reproducedFindings": [
+        "Tracked resource 'DicomService' must have a PATCH operation for 2025-04-01-preview.",
+        "Tracked resource 'IotConnector' must have a PATCH operation for 2025-04-01-preview.",
+        "Tracked resource 'FhirService' must have a PATCH operation for 2025-04-01-preview."
+      ],
+      "resources": [
+        {
+          "model": "DicomService",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/dicomservices/{dicomServiceName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/dicomservices/{dicomServiceName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdate",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/dicomservices/{dicomServiceName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "IotConnector",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/iotconnectors/{iotConnectorName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/iotconnectors/{iotConnectorName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdate",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/iotconnectors/{iotConnectorName}"
+              }
+            ]
+          }
+        },
+        {
+          "model": "FhirService",
+          "kind": "Tracked",
+          "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/fhirservices/{fhirServiceName}",
+          "lifecycle": {
+            "read": [
+              {
+                "name": "get",
+                "verb": "get",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/fhirservices/{fhirServiceName}"
+              }
+            ],
+            "createOrUpdate": [
+              {
+                "name": "createOrUpdate",
+                "verb": "put",
+                "path": "/subscriptions/{subscriptionId}/resourceGroups/{resourceGroupName}/providers/Microsoft.HealthcareApis/workspaces/{workspaceName}/fhirservices/{fhirServiceName}"
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

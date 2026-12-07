@@ -2,21 +2,23 @@
 
 ## One-sided cases
 
-The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives for these PUT/PATCH requirements. Six TypeSpec-only warnings are from API versions not compared on the Swagger side; the other five need investigation.
+The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives. Six TypeSpec-only findings are TypeSpec false positives; three are unpaired preview-version warnings with missing PATCH operations, and two have an unresolved expected behavior.
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
 | Confirmed Swagger false positive | [8](cases.md#swagger-only-false-positives) | 0 |
-| Confirmed TypeSpec issue | 0 | 0 |
+| Confirmed TypeSpec issue | 0 | [6](cases.md#typespec-only-confirmed-issues) |
 | Confirmed known issue | 0 | 0 |
-| Comparison difference: API version not paired | 0 | [6](cases.md#typespec-only-other-api-versions) |
-| Needs investigation | 0 | [5](cases.md#typespec-only-needs-investigation) |
+| Comparison difference: API version not paired | 0 | [3](cases.md#typespec-only-unpaired-preview-versions) |
+| Needs investigation | 0 | [2](cases.md#typespec-only-needs-investigation) |
 | **Total** | **8** | **11** |
 
 - **Swagger-only:** Two PATCH findings check an unrelated response path, four PUT findings overlook existing 202-only operations, and two ResourceHealth findings treat a read-only status response as a tracked resource. BotService and ServiceFabric also use different Swagger and TypeSpec API versions.
-- **TypeSpec-only at the selected Swagger version:** Check whether the Swagger operations and TypeSpec resolver agree on the resource route, lifecycle role, and schema for EventHubs, RecoveryServices, Search, and ServiceBus.
+- **TypeSpec-only issues:** Three warnings are caused by checking an unrelated certificate or action path for the parent resource, and three miss existing manually routed HealthcareApis PATCH operations.
+- **Unpaired preview warnings:** ExportPipeline, ImportPipeline and FabricShortcut lack PATCH in the inspected preview contracts. The rule selects them because they have `location`; whether this is the intended policy for these proxy resources remains open. Their preview Swagger documents were inspected, not run through the Swagger linter.
+- **Needs investigation:** The EventHubs and ServiceBus disaster-recovery alias authorization-rule GET paths have no PUT. Whether those read-only paths should be exempt is unknown; confirm their resource identity and PUT requirement with the service or ARM rule owners.
 
-The six version differences are not evidence of a known versioning bug. No rule change or readiness change was made.
+Six of the eleven TypeSpec-only cases have an unpaired API version, including three confirmed TypeSpec issues. Version mismatch alone is not evidence of a Swagger miss or a known versioning bug. No rule fix or readiness change was made; parity is not established.
 
 ## Scope
 
@@ -38,7 +40,7 @@ Candidate: [`be1f156`](https://github.com/Azure/typespec-azure/commit/be1f156b22
 
 ## Why diagnostic counts differ
 
-The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger reports per document; TypeSpec aggregates missing operations across API versions. Separately, of [26 shared service/model/verb cases](cases.md#shared-servicemodelverb-cases), 23 include the selected Swagger API version and three are reported for different versions. Shared case keys do not establish operation-level or version-level parity.
+The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger reports per document; TypeSpec aggregates missing operations across API versions. Grouped separately by service/model/verb, Swagger has 26 shared + 8 Swagger-only = 34 cases, and TypeSpec has 26 shared + 11 TypeSpec-only = 37 cases. The matching raw and grouped totals here do not imply that individual diagnostics pair. Of the [26 shared cases](cases.md#shared-servicemodelverb-cases), 23 include the selected Swagger API version and three are reported for different versions. Shared case keys do not establish operation-level or version-level parity.
 
 ## Function-level coverage
 
@@ -56,6 +58,6 @@ The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger repo
 - Swagger output is reused from specs [`1775cd6`](https://github.com/Azure/azure-rest-api-specs/commit/1775cd6359369f2e5092d08ada94b4b4c1b8acba), not a new execution. Both target-rule activation markers and completion were checked, and every recorded input hash matched.
 - Selection: latest stable Swagger version per listed service, or latest preview if no stable exists; all root documents in that version folder. Service Fabric contributes two documents.
 - TypeSpec checks include service versions, while selected Swagger documents cover one version per service. Some documents are not marked TypeSpec-generated. Version-matched and suppression-inclusive parity are not claimed.
-- Per-project receipts and detailed run metadata are retained in the local validation workspace, not committed to the PR. [Case evidence](cases.md) links pinned public source declarations.
+- Per-project receipts and detailed run metadata are retained in the local validation workspace, not committed to the PR. [Case evidence](cases.md) links pinned public source declarations and a targeted resolver replay.
 
-The PR remains draft while the unmatched cases are reviewed.
+The PR remains draft; the confirmed TypeSpec issues and unresolved policy questions need follow-up.
