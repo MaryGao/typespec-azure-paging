@@ -2,18 +2,18 @@
 
 ## One-sided cases
 
-The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. Six TypeSpec-only warnings are from API versions not compared on the Swagger side. The other **13 need investigation** before we can assign blame or claim parity.
+The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives for these PUT/PATCH requirements. Six TypeSpec-only warnings are from API versions not compared on the Swagger side; the other five need investigation.
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
-| Confirmed Swagger false positive | 0 | 0 |
+| Confirmed Swagger false positive | [8](cases.md#swagger-only-false-positives) | 0 |
 | Confirmed TypeSpec issue | 0 | 0 |
 | Confirmed known issue | 0 | 0 |
 | Comparison difference: API version not paired | 0 | [6](cases.md#typespec-only-other-api-versions) |
-| Needs investigation | [8](cases.md#swagger-only-needs-investigation) | [5](cases.md#typespec-only-needs-investigation) |
+| Needs investigation | 0 | [5](cases.md#typespec-only-needs-investigation) |
 | **Total** | **8** | **11** |
 
-- **Swagger-only:** Check exact Swagger routes and operation associations for Attestation, BotService, PostgreSQL, and ServiceFabric. For ResourceHealth, reconcile the Swagger schema with `location` and the TypeSpec proxy model without it.
+- **Swagger-only:** Two PATCH findings check an unrelated response path, four PUT findings overlook existing 202-only operations, and two ResourceHealth findings treat a read-only status response as a tracked resource. BotService and ServiceFabric also use different Swagger and TypeSpec API versions.
 - **TypeSpec-only at the selected Swagger version:** Check whether the Swagger operations and TypeSpec resolver agree on the resource route, lifecycle role, and schema for EventHubs, RecoveryServices, Search, and ServiceBus.
 
 The six version differences are not evidence of a known versioning bug. No rule change or readiness change was made.
@@ -27,7 +27,7 @@ The six version differences are not evidence of a known versioning bug. No rule 
 
 ## Coverage
 
-All 56 approved suitable-service projects were assessed, with no compiler errors or ambient diagnostics. All 57 selected Swagger documents have completed historical validator runs whose recorded input hashes match the current specs checkout. No selected project or document is unassessed.
+All 56 approved suitable-service projects were assessed, with no compiler errors or ambient diagnostics. All 57 selected Swagger documents have completed historical validator runs whose recorded input hashes matched the assessed specs revision when verified. No selected project or document is unassessed.
 
 | Evidence | PUT diagnostics | PATCH diagnostics | Total |
 | -------- | --------------: | ----------------: | ----: |
@@ -44,7 +44,7 @@ The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger repo
 
 | Swagger behavior                                          | TypeSpec outcome and limit                                                                                                                                   |
 | --------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Select tracked-resource schemas                           | Uses presence of a `location` property, including inherited properties, matching Swagger's selection predicate.                                              |
+| Select tracked-resource schemas                           | Filters resolved ARM resources by presence of `location`, including inherited properties. Swagger discovers models from response schemas, so the populations can differ. |
 | Require PUT and PATCH                                     | Checks resolved ARM lifecycle operations per API version and resource path. Remaining operation/path differences are documented in the case report.          |
 | Exempt private endpoint connection proxy paths from PATCH | Preserved and covered by a focused test.                                                                                                                     |
 | PATCH tag support                                         | The [Swagger implementation linked from the PR](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/native/functions/arm-resource-validation.ts#L51-L65) mentions tags in the diagnostic but does not inspect the PATCH payload. |
