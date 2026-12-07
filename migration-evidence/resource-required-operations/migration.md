@@ -1,8 +1,22 @@
 # Migration report: `resource-required-operations`
 
-## Status
+## One-sided cases
 
-The approved full-scope validation is complete on the revised candidate. The rule uses the same `location`-property selection as Swagger. The PR remains a draft: 11 TypeSpec-only and 8 Swagger-only service/model/verb combinations remain for investigation, so this report does not claim parity or enablement readiness.
+The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. Six TypeSpec-only warnings are from API versions not compared on the Swagger side. The other **13 need investigation** before we can assign blame or claim parity.
+
+| Disposition | Swagger-only | TypeSpec-only |
+|---|---:|---:|
+| Confirmed Swagger false positive | 0 | 0 |
+| Confirmed TypeSpec issue | 0 | 0 |
+| Confirmed known issue | 0 | 0 |
+| Comparison difference: API version not paired | 0 | [6](cases.md#typespec-only-other-api-versions) |
+| Needs investigation | [8](cases.md#swagger-only-needs-investigation) | [5](cases.md#typespec-only-needs-investigation) |
+| **Total** | **8** | **11** |
+
+- **Swagger-only:** Check exact Swagger routes and operation associations for Attestation, BotService, PostgreSQL, and ServiceFabric. For ResourceHealth, reconcile the Swagger schema with `location` and the TypeSpec proxy model without it.
+- **TypeSpec-only at the selected Swagger version:** Check whether the Swagger operations and TypeSpec resolver agree on the resource route, lifecycle role, and schema for EventHubs, RecoveryServices, Search, and ServiceBus.
+
+The six version differences are not evidence of a known versioning bug. No rule change or readiness change was made.
 
 ## Scope
 
@@ -22,13 +36,9 @@ All 56 approved suitable-service projects were assessed, with no compiler errors
 
 Candidate: [`be1f156`](https://github.com/Azure/typespec-azure/commit/be1f156b22993585a20e5dfd53a0c2648246a19c). Specs: [`1f7b3bc`](https://github.com/Azure/azure-rest-api-specs/commit/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea). [Pinned suitable-services population](https://github.com/markcowl/azure-rest-api-specs/blob/30a602e9e17f834fb9de6c3f500dbc1a5f2447cb/documentation/typespec-arm-resource-data/Report_20261106/provisioning-validation-services.md#services-suitable-for-validation).
 
-## Final gap analysis
-
-Matching by service, model, and verb yields 26 combinations reported by both linters, 11 TypeSpec-only combinations, and 8 Swagger-only combinations. Of the 26 shared combinations, 23 include the selected Swagger version in the TypeSpec warning; the other three are TypeSpec findings for different API versions. Five TypeSpec-only combinations include the selected Swagger version, while six occur only in nonselected TypeSpec versions. Case details and unresolved differences are in [cases.md](cases.md).
-
 ## Why diagnostic counts differ
 
-These are raw diagnostics, not distinct defects. Swagger emits per-document findings; TypeSpec aggregates missing operations across API versions into one diagnostic. The identity comparison is therefore reported separately from the raw totals. Shared and unmatched cases are listed in [cases.md](cases.md); underlying differences are not treated as confirmed spec violations until their operation paths and semantics are verified.
+The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger reports per document; TypeSpec aggregates missing operations across API versions. Separately, of [26 shared service/model/verb cases](cases.md#shared-servicemodelverb-cases), 23 include the selected Swagger API version and three are reported for different versions. Shared case keys do not establish operation-level or version-level parity.
 
 ## Function-level coverage
 
@@ -37,7 +47,7 @@ These are raw diagnostics, not distinct defects. Swagger emits per-document find
 | Select tracked-resource schemas                           | Uses presence of a `location` property, including inherited properties, matching Swagger's selection predicate.                                              |
 | Require PUT and PATCH                                     | Checks resolved ARM lifecycle operations per API version and resource path. Remaining operation/path differences are documented in the case report.          |
 | Exempt private endpoint connection proxy paths from PATCH | Preserved and covered by a focused test.                                                                                                                     |
-| Require tags to be updatable by PATCH                     | Not implemented by this rule; existing `arm-resource-patch` owns PATCH body validation. Swagger findings for existing PATCH operations need separate review. |
+| PATCH tag support                                         | The [Swagger implementation linked from the PR](https://github.com/Azure/azure-openapi-validator/blob/e1b8b207a196cf2fc288593efec22e6e38ab98d5/packages/rulesets/src/native/functions/arm-resource-validation.ts#L51-L65) mentions tags in the diagnostic but does not inspect the PATCH payload. |
 
 ## Run settings and evidence
 
