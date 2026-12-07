@@ -2,23 +2,23 @@
 
 ## One-sided cases
 
-The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives. Six TypeSpec-only findings are TypeSpec false positives; three are unpaired preview-version warnings with missing PATCH operations, and two have an unresolved expected behavior.
+The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives. Six TypeSpec-only findings are TypeSpec false positives; five need investigation because their expected behavior is unknown.
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
 | Confirmed Swagger false positive | [8](cases.md#swagger-only-false-positives) | 0 |
 | Confirmed TypeSpec issue | 0 | [6](cases.md#typespec-only-confirmed-issues) |
 | Confirmed known issue | 0 | 0 |
-| Comparison difference: API version not paired | 0 | [3](cases.md#typespec-only-unpaired-preview-versions) |
-| Needs investigation | 0 | [2](cases.md#typespec-only-needs-investigation) |
+| Confirmed valid finding or intentional difference | 0 | 0 |
+| Needs investigation | 0 | [5](cases.md#typespec-only-needs-investigation) |
 | **Total** | **8** | **11** |
 
 - **Swagger-only:** Two PATCH findings check an unrelated response path, four PUT findings overlook existing 202-only operations, and two ResourceHealth findings treat a read-only status response as a tracked resource. BotService and ServiceFabric also use different Swagger and TypeSpec API versions.
 - **TypeSpec-only issues:** Three warnings are caused by checking an unrelated certificate or action path for the parent resource, and three miss existing manually routed HealthcareApis PATCH operations.
-- **Unpaired preview warnings:** ExportPipeline, ImportPipeline and FabricShortcut lack PATCH in the inspected preview contracts. The rule selects them because they have `location`; whether this is the intended policy for these proxy resources remains open. Their preview Swagger documents were inspected, not run through the Swagger linter.
-- **Needs investigation:** The EventHubs and ServiceBus disaster-recovery alias authorization-rule GET paths have no PUT. Whether those read-only paths should be exempt is unknown; confirm their resource identity and PUT requirement with the service or ARM rule owners.
+- **Needs investigation — three unpaired preview warnings:** ExportPipeline, ImportPipeline and FabricShortcut lack PATCH in the inspected preview contracts. The rule selects them because they have `location`; whether this is the intended policy for these proxy resources remains unknown. Their preview Swagger documents were inspected, not run through the Swagger linter.
+- **Needs investigation — two alias warnings:** The EventHubs and ServiceBus disaster-recovery alias authorization-rule GET paths have no PUT. Whether those read-only paths should be exempt is unknown; confirm their resource identity and PUT requirement with the service or ARM rule owners.
 
-Six of the eleven TypeSpec-only cases have an unpaired API version, including three confirmed TypeSpec issues. Version mismatch alone is not evidence of a Swagger miss or a known versioning bug. No rule fix or readiness change was made; parity is not established.
+Separately, six of the eleven TypeSpec-only cases have an unpaired API version: three confirmed TypeSpec issues and three needing investigation. These counts overlap the disposition table and are not additional cases. Version mismatch alone is not evidence of a Swagger miss or a known versioning bug. No rule fix or readiness change was made; parity is not established.
 
 ## Scope
 

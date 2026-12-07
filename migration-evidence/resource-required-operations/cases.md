@@ -40,7 +40,11 @@ The [linked Swagger PATCH implementation](https://github.com/Azure/azure-openapi
 
 These are incorrect missing-operation messages for the examined resource instances. The three HealthcareApis preview documents were inspected, not linted in the original Swagger run. Their version mismatch is a separate comparison limit, not the proof of the TypeSpec issue. Follow up on path association and detection of manually routed PATCH operations; no fix has been implemented here.
 
-## TypeSpec-only unpaired preview versions
+## TypeSpec-only needs investigation
+
+**5 cases.** Expected behavior is unknown for the three unpaired preview warnings and the two alias warnings below. The unpaired versions are a comparison limit, not a separate disposition.
+
+### TypeSpec-only unpaired preview versions
 
 **3 cases.** These warnings are from versions not selected for the Swagger run. The checked-in warning-version Swagger was inspected as contract evidence only: it was not run through the Swagger linter. Each instance path has GET, PUT and DELETE but no PATCH. All three are declared as proxy resources with `location`; the candidate selects by `location` regardless of resource kind. This explains the warnings under the executable criterion, but **whether these proxy resources should be required to support PATCH is unknown**. Confirm that policy with ARM rule owners before classifying the warnings as correct or incorrect.
 
@@ -50,7 +54,7 @@ These are incorrect missing-operation messages for the examined resource instanc
 | ContainerRegistry / ImportPipeline | PATCH | `2026-10-15-preview`; `2026-11-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/ImportPipeline.tsp#L17-L75), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/preview/2026-10-15-preview/containerregistry.json#L2274); lifecycle also appears in the [replay](resolver-probe.json). |
 | EventHubs / FabricShortcut | PATCH | `2026-07-01-preview`; `2026-01-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/FabricShortcut.tsp), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/preview/2026-07-01-preview/openapi.json#L3445). |
 
-## TypeSpec-only needs investigation
+### TypeSpec-only disaster-recovery alias warnings
 
 **2 cases.** Cause is established, but **expected behavior is unknown**. Each warning includes the selected Swagger version, `2026-01-01`. The [resolver replay](resolver-probe.json) shows PUT at normal authorization-rule paths and only GET at the separate disaster-recovery alias path; the candidate checks each path and consolidates to a model-level missing-PUT warning. Swagger associates operations by response model, so a PUT elsewhere can satisfy its model-level test.
 
