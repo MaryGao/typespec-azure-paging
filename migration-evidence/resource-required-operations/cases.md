@@ -1,6 +1,6 @@
 # PUT/PATCH migration case evidence
 
-Candidate: `be1f156b22993585a20e5dfd53a0c2648246a19c`. TypeSpec was assessed against specs commit `1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea`; historical Swagger output was reused only after checking recorded input hashes. See [migration.md](migration.md) for run settings.
+Candidate: `09dca7a671662ffc5f2380cdfb6928bbe448dad5`. TypeSpec was assessed against specs commit `1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea`; historical Swagger output was reused only after checking recorded input hashes. The findings and source hashes match the earlier `be1f156` run, and the current [resolver replay](resolver-probe.json) matches its investigated resource paths and operations. See [migration.md](migration.md) for run settings.
 
 The comparison groups by service, model, and verb, then checks whether the selected Swagger version is present in the TypeSpec warning. A shared key is not proof of operation-level equivalence. The eight Swagger-only findings below are false positives; the TypeSpec-only findings remain classified separately.
 
@@ -28,7 +28,7 @@ The [linked Swagger PATCH implementation](https://github.com/Azure/azure-openapi
 
 ## TypeSpec-only confirmed issues
 
-**6 cases.** A targeted [resolver replay](resolver-probe.json) verifies the relevant project source hashes and built-rule hash against the original receipts and reproduces all target-rule diagnostics in those projects. It is not a new full validation run. The [candidate rule](https://github.com/Azure/typespec-azure/blob/be1f156b22993585a20e5dfd53a0c2648246a19c/packages/typespec-azure-resource-manager/src/rules/resource-required-operations.ts#L40-L90) checks each resolved path for a lifecycle operation with the required verb and consolidates the result by model. The replay shows which paths and lifecycle operations the rule saw.
+**6 cases.** A targeted [resolver replay](resolver-probe.json) verifies the relevant project source hashes and built-rule hash against the current full-run receipts and reproduces all target-rule diagnostics in those projects. The [candidate rule](https://github.com/Azure/typespec-azure/blob/09dca7a671662ffc5f2380cdfb6928bbe448dad5/packages/typespec-azure-resource-manager/src/rules/tracked-resource-required-operations.ts#L40-L90) checks each resolved path for a lifecycle operation with the required verb and consolidates the result by model. The replay shows which paths and lifecycle operations the rule saw.
 
 | Service / resource | Verb | Warning version examined; selected Swagger | Evidence and observed cause |
 |---|---|---|---|

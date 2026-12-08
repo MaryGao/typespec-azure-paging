@@ -1,7 +1,7 @@
 {
   "specsCommit": "1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea",
-  "candidateCommit": "be1f156b22993585a20e5dfd53a0c2648246a19c",
-  "ruleBuiltSha256": "3f4f1f4841f3a7192cd8f80b96c21b0eec0d4dd64be71774cc33ab99f96a1423",
+  "candidateCommit": "09dca7a671662ffc5f2380cdfb6928bbe448dad5",
+  "ruleBuiltSha256": "be265aa14bb6349ad3af2de790d64c1180470ad37bfda6ddb78005dd7add5516",
   "sourceHashesAndDiagnosticsMatch": true,
   "results": [
     {
