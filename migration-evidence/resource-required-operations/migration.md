@@ -42,7 +42,16 @@ The renamed rule was revalidated on the same approved population at current spec
 
 ## Why diagnostic counts differ
 
-The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger reports per document; TypeSpec aggregates missing operations across API versions. Grouped separately by service/model/verb, Swagger has 26 shared + 8 Swagger-only = 34 cases, and TypeSpec has 26 shared + 11 TypeSpec-only = 37 cases. The matching raw and grouped totals here do not imply that individual diagnostics pair. Of the [26 shared cases](cases.md#shared-servicemodelverb-cases), 23 include the selected Swagger API version and three are reported for different versions. Shared case keys do not establish operation-level or version-level parity.
+| Comparison | Swagger | TypeSpec | Explanation |
+|---|---:|---:|---|
+| Raw diagnostics | 34 | 37 | Swagger reports per document; TypeSpec aggregates missing operations across API versions. |
+| [Shared case keys](cases.md#shared-servicemodelverb-cases) | 26 | 26 | Grouped by service, model and verb. Of these, 23 include the selected Swagger version and 3 use different versions. |
+| [Swagger-only cases](cases.md#swagger-only-false-positives) | 8 | 0 | Reported only by Swagger for the grouped key. |
+| TypeSpec-only cases | 0 | 11 | [6 confirmed issues](cases.md#typespec-only-confirmed-issues); [5 need investigation](cases.md#typespec-only-needs-investigation). |
+| Total grouped cases | 34 | 37 | Swagger: 26 + 8; TypeSpec: 26 + 11. |
+| Raw difference | | | Swagger minus TypeSpec: **34 − 37 = −3**. |
+
+Matching raw and grouped totals do not imply individual diagnostics pair. Shared case keys do not establish operation-level or version-level parity.
 
 ## Function-level coverage
 
