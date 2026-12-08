@@ -1,6 +1,6 @@
 # PUT/PATCH migration case evidence
 
-Candidate: `09dca7a671662ffc5f2380cdfb6928bbe448dad5`. TypeSpec was assessed against specs commit `1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea`; historical Swagger output was reused only after checking recorded input hashes. The findings and source hashes match the earlier `be1f156` run, and the current [resolver replay](resolver-probe.json) matches its investigated resource paths and operations. See [migration.md](migration.md) for run settings.
+Candidate: `09dca7a671662ffc5f2380cdfb6928bbe448dad5`. TypeSpec was assessed against specs commit `78a3ae572e8cc365591cf14bdf92561d8b094c73`; historical Swagger output was reused only after checking recorded input hashes. Findings match the earlier `be1f156` run at `1f7b3bc`, and the current [resolver replay](resolver-probe.json) matches its investigated resource paths and operations. Source links below use the earlier pin; the cited Swagger inputs and relevant TypeSpec declarations remain unchanged. See [migration.md](migration.md) for run settings.
 
 The comparison groups by service, model, and verb, then checks whether the selected Swagger version is present in the TypeSpec warning. A shared key is not proof of operation-level equivalence. The eight Swagger-only findings below are false positives; the TypeSpec-only findings remain classified separately.
 

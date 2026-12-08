@@ -36,9 +36,9 @@ All 56 approved suitable-service projects were assessed, with no compiler errors
 | Swagger  |               7 |                27 |    34 |
 | TypeSpec |               5 |                32 |    37 |
 
-Candidate: [`09dca7a`](https://github.com/Azure/typespec-azure/commit/09dca7a671662ffc5f2380cdfb6928bbe448dad5). Specs: [`1f7b3bc`](https://github.com/Azure/azure-rest-api-specs/commit/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea). [Pinned suitable-services population](https://github.com/markcowl/azure-rest-api-specs/blob/30a602e9e17f834fb9de6c3f500dbc1a5f2447cb/documentation/typespec-arm-resource-data/Report_20261106/provisioning-validation-services.md#services-suitable-for-validation).
+Candidate: [`09dca7a`](https://github.com/Azure/typespec-azure/commit/09dca7a671662ffc5f2380cdfb6928bbe448dad5). Public specs `main`: [`78a3ae5`](https://github.com/Azure/azure-rest-api-specs/commit/78a3ae572e8cc365591cf14bdf92561d8b094c73). [Pinned suitable-services population](https://github.com/markcowl/azure-rest-api-specs/blob/30a602e9e17f834fb9de6c3f500dbc1a5f2447cb/documentation/typespec-arm-resource-data/Report_20261106/provisioning-validation-services.md#services-suitable-for-validation).
 
-The renamed rule was revalidated on the same approved population. All finding messages, targets and source-file hashes match the earlier [`be1f156`](https://github.com/Azure/typespec-azure/commit/be1f156b22993585a20e5dfd53a0c2648246a19c) run; the targeted resolver replay also produced identical resource paths and lifecycle operations for the investigated cases.
+The renamed rule was revalidated on the same approved population at current specs `main`. All finding messages and targets match the earlier [`be1f156`](https://github.com/Azure/typespec-azure/commit/be1f156b22993585a20e5dfd53a0c2648246a19c) run at specs [`1f7b3bc`](https://github.com/Azure/azure-rest-api-specs/commit/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea); source-file inventories changed in four projects. The targeted resolver replay produced identical resource paths and lifecycle operations for the investigated cases.
 
 ## Why diagnostic counts differ
 
@@ -58,7 +58,7 @@ The raw difference is **Swagger minus TypeSpec: 34 − 37 = −3**. Swagger repo
 - TypeSpec: Node `v24.20.0`, compiler `1.18.1`, core commit [`c2b1bf6`](https://github.com/microsoft/typespec/commit/c2b1bf62972de761df5aefe4337d611dc5e25c34), target-only no-emit compilation, candidate packages mapped without editing the shared specs checkout, rule explicitly enabled, source suppressions retained; 56/56 projects assessed with no compiler errors or ambient diagnostics. Positive and compliant controls exercised the built rule. The built rule SHA-256 is `be265aa14bb6349ad3af2de790d64c1180470ad37bfda6ddb78005dd7add5516`.
 - Swagger: AutoRest `3.8.0`, validator `2.2.4`, rulesets `2.2.6`, validator core `1.0.7`; README suppressions not applied.
 - Swagger output is reused from specs [`1775cd6`](https://github.com/Azure/azure-rest-api-specs/commit/1775cd6359369f2e5092d08ada94b4b4c1b8acba), not a new execution. Both target-rule activation markers and completion were checked; all 57 receipt and log hashes and all 2,618 recorded input hashes matched.
-- Selection: latest stable Swagger version per listed service, or latest preview if no stable exists; all root documents in that version folder. Service Fabric contributes two documents.
+- Selection: latest stable Swagger version per listed service, or latest preview if no stable exists; root documents with paths in that version folder. Shared-only files without paths, such as BotService's `privatelinks.json`, are not separate root documents. Service Fabric contributes two documents.
 - TypeSpec checks include service versions, while selected Swagger documents cover one version per service. Some documents are not marked TypeSpec-generated. Version-matched and suppression-inclusive parity are not claimed.
 - Per-project receipts and detailed run metadata are retained in the local validation workspace, not committed to the PR. [Case evidence](cases.md) links pinned public source declarations and a targeted resolver replay.
 
