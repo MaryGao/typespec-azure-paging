@@ -2,15 +2,15 @@
 
 ## Pilot gap analysis
 
-**Swagger-only: 3; TypeSpec-only: 0.** All three Swagger-only cases are [Storage child collections modeled as parent actions](storage-pilot.md) and need investigation. The five-project pilot found no shared LIST diagnostics. The other 51 approved projects remain unassessed.
+**Swagger-only: 3; TypeSpec-only: 0.** All three Swagger-only cases are [Storage child collections modeled as parent actions](storage-pilot.md), matching known issue [#5886](https://github.com/Azure/typespec-azure/issues/5886). The five-project pilot found no shared LIST diagnostics. The other 51 approved projects remain unassessed while full validation runs.
 
 | Disposition | Swagger-only | TypeSpec-only |
 | --- | ---: | ---: |
 | Swagger false positive | 0 | 0 |
 | TypeSpec issue | 0 | 0 |
-| Known issue | 0 | 0 |
+| Known issue | 3 | 0 |
 | Confirmed valid finding or intentional difference | 0 | 0 |
-| Needs investigation | 3 | 0 |
+| Needs investigation | 0 | 0 |
 
 The cause of the three one-sided results is established: the candidate does not infer a child LIST from a parent action. Whether the collection operations should be remodeled or handled by another explicit mapping is unresolved. The three observations have an additional comparison limit: the Swagger version is `2026-09-01`, whereas the TypeSpec compilation was unprojected; version-specific correspondence has not been demonstrated.
 
@@ -48,4 +48,4 @@ The [latest integration run](https://github.com/Azure/typespec-azure/actions/run
 
 ## Next steps
 
-Review the three pilot cases and the proposed action-modeling investigation before expanding to the remaining suitable-services population. Resolve the companion dependency and rerun external integration separately.
+Complete the approved full suitable-services comparison and investigate its one-sided cases, including action-modeling cases under #5886. Resolve the companion dependency and rerun external integration separately.
