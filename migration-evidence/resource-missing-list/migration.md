@@ -2,16 +2,16 @@
 
 ## One-sided observations
 
-**2 Swagger-only and 18 TypeSpec-only** after matching 5 shared contracts. These are not all rule bugs. [Case evidence, next checks, and project inventory](./cases.md).
+**2 Swagger-only and 18 TypeSpec-only** after matching 5 shared contracts. [Case evidence and project inventory](./cases.md).
 
-| Disposition                           | Swagger-only | TypeSpec-only |
-| ------------------------------------- | -----------: | ------------: |
-| Intentional policy difference         |            1 |             4 |
-| TypeSpec issue                        |            0 |             2 |
-| Needs investigation                   |            1 |            12 |
-| Swagger false positive or known issue |            0 |             0 |
-
-Three TypeSpec-only cases have lifecycle operations absent from the chosen Swagger version. They remain in **Needs investigation**; a version mismatch is not evidence that the declaration-view rule is incorrect. The Recovery Services certificate warnings share a path but target different resource identities; they remain separate pending review.
+| Disposition                      | Swagger-only | TypeSpec-only | Tracked issue(s)                                                                                                                                                                                                                                                                                                         |
+| -------------------------------- | -----------: | ------------: | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Confirmed Swagger false positive |            1 |             0 | [**Action payload (not ARM resource)**](./cases.md#confirmed-swagger-false-positive)                                                                                                                                                                                                                                     |
+| Confirmed TypeSpec issue         |            0 |             2 | [#6307](https://github.com/Azure/typespec-azure/issues/6307) ([**Tenant-level scope** ×2](./cases.md#confirmed-typespec-issue))                                                                                                                                                                                          |
+| Confirmed known issue            |            1 |             7 | [#6301](https://github.com/Azure/typespec-azure/issues/6301) (**Parent binding / status GET** ×3), [#6303](https://github.com/Azure/typespec-azure/issues/6303) (**POST action** ×1), [#5886](https://github.com/Azure/typespec-azure/issues/5886) (**LIST as action** ×4) — [details](./cases.md#confirmed-known-issue) |
+| Confirmed valid / intentional    |            0 |             9 | [**Extension resources** ×5](./cases.md#extension-resources), [**Singletons** ×3](./cases.md#singletons), [**Location-scope LIST** ×1](./cases.md#location-scope-list)                                                                                                                                                   |
+| Needs investigation              |            0 |             0 | —                                                                                                                                                                                                                                                                                                                        |
+| **Total**                        |        **2** |        **18** | 0 unassessed (56/56 TypeSpec, 58/58 Swagger)                                                                                                                                                                                                                                                                             |
 
 ## Scope and coverage
 
