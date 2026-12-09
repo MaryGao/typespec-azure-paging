@@ -28,7 +28,13 @@ The [linked Swagger PATCH implementation](https://github.com/Azure/azure-openapi
 
 ## TypeSpec-only confirmed issues
 
-**0 cases.** The [candidate rule](https://github.com/Azure/typespec-azure/blob/a1dd351ea958f6ea2e7c1f2484c128de5ab96603/packages/typespec-azure-resource-manager/src/rules/tracked-resource-required-operations.ts#L19-L88) collects `put` and `patch` operations from each resource's own `lifecycle` and `actions` (not unassociated `providerOperations`) and skips synthetic ancestor entries without identity operations.
+**3 cases.** Tracked in [Azure/typespec-azure#6305](https://github.com/Azure/typespec-azure/issues/6305) (epic [#6125](https://github.com/Azure/typespec-azure/issues/6125)). All three are declared as `ProxyResource` models with an explicit `location?: string` property and no PATCH; the current [candidate rule](https://github.com/Azure/typespec-azure/blob/a1dd351ea958f6ea2e7c1f2484c128de5ab96603/packages/typespec-azure-resource-manager/src/rules/tracked-resource-required-operations.ts#L19-L88) selects by `location` rather than `TrackedResource` kind. These warnings are also from preview versions not selected for the stable Swagger run (preview Swagger was inspected as contract evidence only, not linted).
+
+| Service / resource | Verb | Warning version; selected Swagger | Source and instance path |
+|---|---|---|---|
+| ContainerRegistry / ExportPipeline | PATCH | `2026-10-15-preview`; `2026-11-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/78a3ae572e8cc365591cf14bdf92561d8b094c73/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/ExportPipeline.tsp#L17-L75), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/preview/2026-10-15-preview/containerregistry.json#L1844); tracked in [#6305](https://github.com/Azure/typespec-azure/issues/6305). |
+| ContainerRegistry / ImportPipeline | PATCH | `2026-10-15-preview`; `2026-11-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/78a3ae572e8cc365591cf14bdf92561d8b094c73/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/ImportPipeline.tsp#L17-L75), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/preview/2026-10-15-preview/containerregistry.json#L2274); tracked in [#6305](https://github.com/Azure/typespec-azure/issues/6305). |
+| EventHubs / FabricShortcut | PATCH | `2026-07-01-preview`; `2026-01-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/78a3ae572e8cc365591cf14bdf92561d8b094c73/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/FabricShortcut.tsp), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/preview/2026-07-01-preview/openapi.json#L3445); tracked in [#6305](https://github.com/Azure/typespec-azure/issues/6305). |
 
 ## TypeSpec-only known issues
 
@@ -46,17 +52,7 @@ The three HealthcareApis preview documents were inspected, not linted in the ori
 
 ## TypeSpec-only needs investigation
 
-**5 cases.** Expected behavior is unknown for the three unpaired preview warnings and the two alias warnings below. The unpaired versions are a comparison limit, not a separate disposition.
-
-### TypeSpec-only unpaired preview versions
-
-**3 cases.** These warnings are from versions not selected for the Swagger run. The checked-in warning-version Swagger was inspected as contract evidence only: it was not run through the Swagger linter. Each instance path has GET, PUT and DELETE but no PATCH. All three are declared as proxy resources with `location`; the candidate selects by `location` regardless of resource kind. This explains the warnings under the executable criterion, but **whether these proxy resources should be required to support PATCH is unknown**. Confirm that policy with ARM rule owners before classifying the warnings as correct or incorrect.
-
-| Service / resource | Verb | Warning version; selected Swagger | Source and instance path |
-|---|---|---|---|
-| ContainerRegistry / ExportPipeline | PATCH | `2026-10-15-preview`; `2026-11-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/ExportPipeline.tsp#L17-L75), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/preview/2026-10-15-preview/containerregistry.json#L1844); lifecycle also appears in the [replay](resolver-probe.json). |
-| ContainerRegistry / ImportPipeline | PATCH | `2026-10-15-preview`; `2026-11-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/ImportPipeline.tsp#L17-L75), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/Registry/preview/2026-10-15-preview/containerregistry.json#L2274); lifecycle also appears in the [replay](resolver-probe.json). |
-| EventHubs / FabricShortcut | PATCH | `2026-07-01-preview`; `2026-01-01` | [TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/FabricShortcut.tsp), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/1f7b3bc4a5cf19f3752ed70796b1d5d2f334bdea/specification/eventhub/resource-manager/Microsoft.EventHub/Eventhub/preview/2026-07-01-preview/openapi.json#L3445). |
+**2 cases.** Expected behavior is unknown for the two disaster-recovery alias warnings below.
 
 ### TypeSpec-only disaster-recovery alias warnings
 
