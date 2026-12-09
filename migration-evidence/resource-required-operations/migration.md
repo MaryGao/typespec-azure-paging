@@ -2,24 +2,24 @@
 
 ## One-sided cases
 
-The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives. Zero TypeSpec-only findings are rule bugs; six are confirmed known spec-authoring issues ([#6301](https://github.com/Azure/typespec-azure/issues/6301), [#6303](https://github.com/Azure/typespec-azure/issues/6303), [#6304](https://github.com/Azure/typespec-azure/issues/6304)), and five need investigation because their expected behavior is unknown.
+The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/model/verb cases. All eight Swagger-only findings are false positives. Three TypeSpec-only findings are confirmed TypeSpec issues (`ProxyResource` with `location`, tracked in [#6305](https://github.com/Azure/typespec-azure/issues/6305)), six are confirmed known spec-authoring issues ([#6301](https://github.com/Azure/typespec-azure/issues/6301), [#6303](https://github.com/Azure/typespec-azure/issues/6303), [#6304](https://github.com/Azure/typespec-azure/issues/6304)), and two need investigation because their expected behavior is unknown.
 
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
 | Confirmed Swagger false positive | [8](cases.md#swagger-only-false-positives) | 0 |
-| Confirmed TypeSpec issue | 0 | 0 |
+| Confirmed TypeSpec issue | 0 | [3](cases.md#typespec-only-confirmed-issues) |
 | Confirmed known issue | 0 | [6](cases.md#typespec-only-known-issues) |
 | Confirmed valid finding or intentional difference | 0 | 0 |
-| Needs investigation | 0 | [5](cases.md#typespec-only-needs-investigation) |
+| Needs investigation | 0 | [2](cases.md#typespec-only-needs-investigation) |
 | **Total** | **8** | **11** |
 
 - **Swagger-only:** Two PATCH findings check an unrelated response path, four PUT findings overlook existing 202-only operations, and two ResourceHealth findings treat a read-only status response as a tracked resource. BotService and ServiceFabric also use different Swagger and TypeSpec API versions.
-- **TypeSpec-only issues:** None (`0`).
+- **TypeSpec-only issues:** Three `ProxyResource` models with an explicit `location` property (`ExportPipeline`, `ImportPipeline`, `FabricShortcut`) lack PATCH in their preview contracts; the rule selects them by `location` rather than `TrackedResource` kind ([Azure/typespec-azure#6305](https://github.com/Azure/typespec-azure/issues/6305)).
 - **Known issues:** RecoveryServices/Vault PATCH binds the aults/certificates proxy child PUT to parent TrackedResource Vault ([Azure/typespec-azure#6301](https://github.com/Azure/typespec-azure/issues/6301)); Search/SearchService PUT and PATCH author the createQueryKey POST action with CreateOrUpdateSync<SearchService> instead of ActionSync ([Azure/typespec-azure#6303](https://github.com/Azure/typespec-azure/issues/6303)); three HealthcareApis resources (DicomService, FhirService, IotConnector) author manually routed PATCH operations in undecorated interfaces exposed under providerOperations ([Azure/typespec-azure#6304](https://github.com/Azure/typespec-azure/issues/6304)).
 - **Needs investigation — three unpaired preview warnings:** ExportPipeline, ImportPipeline and FabricShortcut lack PATCH in the inspected preview contracts. The rule selects them because they have `location`; whether this is the intended policy for these proxy resources remains unknown. Their preview Swagger documents were inspected, not run through the Swagger linter.
 - **Needs investigation — two alias warnings:** The EventHubs and ServiceBus disaster-recovery alias authorization-rule GET paths have no PUT. Whether those read-only paths should be exempt is unknown; confirm their resource identity and PUT requirement with the service or ARM rule owners.
 
-Separately, six of the eleven TypeSpec-only cases have an unpaired API version: the three `HealthcareApis` PATCH cases and the three preview proxy warnings needing investigation. These counts overlap the disposition table and are not additional cases. Version mismatch alone is not evidence of a Swagger miss or a known versioning bug. Parity is not established.
+Separately, six of the eleven TypeSpec-only cases have an unpaired API version: the three `HealthcareApis` known-issue PATCH cases and the three proxy-with-`location` TypeSpec issues. These counts overlap the disposition table and are not additional cases. Version mismatch alone is not evidence of a Swagger miss or a known versioning bug. Parity is not established.
 
 ## Scope
 
@@ -46,7 +46,7 @@ Candidate: [`a1dd351`](https://github.com/Azure/typespec-azure/commit/a1dd351ea9
 | Raw diagnostics | 34 | 37 | Swagger reports per document; TypeSpec checks the unversioned declaration view from `resolveArmResources(program)` and deduplicates per model. |
 | [Shared case keys](cases.md#shared-servicemodelverb-cases) | 26 | 26 | Grouped by service, model and verb. |
 | [Swagger-only cases](cases.md#swagger-only-false-positives) | 8 | 0 | Reported only by Swagger for the grouped key. |
-| TypeSpec-only cases | 0 | 11 | 0 confirmed rule issues; [6 known issues](cases.md#typespec-only-known-issues) ([#6301](https://github.com/Azure/typespec-azure/issues/6301), [#6303](https://github.com/Azure/typespec-azure/issues/6303), [#6304](https://github.com/Azure/typespec-azure/issues/6304)); [5 need investigation](cases.md#typespec-only-needs-investigation). |
+| TypeSpec-only cases | 0 | 11 | [3 confirmed issues](cases.md#typespec-only-confirmed-issues) ([#6305](https://github.com/Azure/typespec-azure/issues/6305)); [6 known issues](cases.md#typespec-only-known-issues) ([#6301](https://github.com/Azure/typespec-azure/issues/6301), [#6303](https://github.com/Azure/typespec-azure/issues/6303), [#6304](https://github.com/Azure/typespec-azure/issues/6304)); [2 need investigation](cases.md#typespec-only-needs-investigation). |
 | Total grouped cases | 34 | 37 | Swagger: 26 + 8; TypeSpec: 26 + 11. |
 | Raw difference | | | Swagger minus TypeSpec: **34 − 37 = −3**. |
 
@@ -70,4 +70,4 @@ Matching raw and grouped totals do not imply individual diagnostics pair. Shared
 - TypeSpec checks declarations without per-version projection, while selected Swagger documents cover one version per service. Some documents are not marked TypeSpec-generated. Version-matched and suppression-inclusive parity are not claimed.
 - Per-project receipts and detailed run metadata are retained in local validation storage, not committed to the PR. [Case evidence](cases.md) links pinned public TypeSpec and Swagger declarations.
 
-The PR remains draft; the five unresolved policy questions need follow-up.
+The PR remains draft; the tracked-resource definition (#6305) and two unresolved alias cases need follow-up.
