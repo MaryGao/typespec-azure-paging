@@ -1,6 +1,6 @@
 # PUT/PATCH migration case evidence
 
-Candidate: `36629349555f4dba6db4032e69f7940a2a207fa4`. TypeSpec was assessed against specs commit `78a3ae572e8cc365591cf14bdf92561d8b094c73`; historical Swagger output was reused only after checking recorded input hashes. Compared with `09dca7a`, collecting `put`/`patch` across `lifecycle`, `actions`, and `providerOperations` eliminated the three `HealthcareApis` PATCH false positives, while switching to unversioned `resolveArmResources(program)` introduced two `containerregistry-tasks / AgentPool` warnings. See [migration.md](migration.md) for run settings.
+Candidate: `422ade21c46b3f532b2df95448adbe1a54fc033d`. TypeSpec was assessed against specs commit `78a3ae572e8cc365591cf14bdf92561d8b094c73`; historical Swagger output was reused only after checking recorded input hashes. Compared with `09dca7a`, collecting `put`/`patch` across `lifecycle`, `actions`, and `providerOperations` eliminated the three `HealthcareApis` PATCH false positives, and skipping synthetic ancestors eliminated both `ContainerRegistry.Tasks / AgentPool` warnings. Zero TypeSpec-side rule bugs remain. See [migration.md](migration.md) for run settings.
 
 The comparison groups by service, model, and verb, then checks whether the selected Swagger version is present in the TypeSpec warning. A shared key is not proof of operation-level equivalence. The eight Swagger-only findings below are false positives; the TypeSpec-only findings remain classified separately.
 
@@ -28,13 +28,7 @@ The [linked Swagger PATCH implementation](https://github.com/Azure/azure-openapi
 
 ## TypeSpec-only confirmed issues
 
-**2 cases.** The [candidate rule](https://github.com/Azure/typespec-azure/blob/36629349555f4dba6db4032e69f7940a2a207fa4/packages/typespec-azure-resource-manager/src/rules/tracked-resource-required-operations.ts#L19-L83) collects `put` and `patch` operations across `lifecycle`, `actions`, and `providerOperations` by normalized path and checks each resolved resource entry from `resolveArmResources(program)`. This eliminated the three `HealthcareApis` manually routed PATCH false positives from `09dca7a`.
-
-| Service / resource | Verb | TypeSpec / warning version; selected Swagger | Evidence and observed cause |
-|---|---|---|---|
-| ContainerRegistry.Tasks / AgentPool | PUT, PATCH | Declaration view (`2025-03-01-preview`); `2019-04-01` | `AgentPool` declares both `create` (PUT) and `update` (PATCH) ([TypeSpec](https://github.com/Azure/azure-rest-api-specs/blob/78a3ae572e8cc365591cf14bdf92561d8b094c73/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/RegistryTasks/AgentPool.tsp#L17-L55), [preview Swagger](https://github.com/Azure/azure-rest-api-specs/blob/78a3ae572e8cc365591cf14bdf92561d8b094c73/specification/containerregistry/resource-manager/Microsoft.ContainerRegistry/RegistryTasks/preview/2025-03-01-preview/containerregistry_build.json#L108)). Both warnings appeared after switching from versioned `resolveResourceViews` to unversioned `resolveArmResources(program)`; resolver root cause not yet traced. |
-
-These are incorrect missing-operation messages for the examined resource instance. The `ContainerRegistry.Tasks` preview Swagger document was inspected, not linted in the original Swagger run; its version mismatch is a separate comparison limit, not the proof of the TypeSpec issue.
+**0 cases.** The [candidate rule](https://github.com/Azure/typespec-azure/blob/422ade21c46b3f532b2df95448adbe1a54fc033d/packages/typespec-azure-resource-manager/src/rules/tracked-resource-required-operations.ts#L19-L90) collects `put` and `patch` operations across `lifecycle`, `actions`, and `providerOperations` by normalized path and skips synthetic ancestor entries without identity operations. This eliminated the three `HealthcareApis` manually routed PATCH false positives and both `ContainerRegistry.Tasks / AgentPool` synthetic-ancestor false positives.
 
 ## TypeSpec-only known issues
 
