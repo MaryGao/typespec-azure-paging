@@ -7,11 +7,14 @@ The approved full run found **8 Swagger-only** and **11 TypeSpec-only** service/
 | Disposition | Swagger-only | TypeSpec-only |
 |---|---:|---:|
 | Confirmed Swagger false positive | [8](cases.md#swagger-only-false-positives) | 0 |
-| Confirmed TypeSpec issue | 0 | [5](cases.md#typespec-only-confirmed-issues) |
-| Confirmed known issue | 0 | [6](cases.md#typespec-only-known-issues) |
+| Confirmed TypeSpec issue (`#6305`) | 0 | [5](cases.md#typespec-only-confirmed-issues) |
+| Confirmed known issue — spec authoring (`#6301`, `#6303`, `#6304`) | 0 | [6](cases.md#typespec-only-known-issues) |
+| Confirmed known issue — version-aware linting (`#5875`)* | 0 | [3*](cases.md#typespec-only-confirmed-issues) |
 | Confirmed valid finding or intentional difference | 0 | 0 |
 | Needs investigation | 0 | 0 |
-| **Total** | **8** | **11** |
+| **Total (unique cases)** | **8** | **11** |
+
+*\*Overlap note:* The 3 preview-only cases (`ExportPipeline`, `ImportPipeline`, `FabricShortcut`) are listed under both `#6305` (`ProxyResource` with `location`) and `#5875` (version-aware linting, since they exist only in preview versions not in the stable Swagger baseline). They are counted once in the **Total (unique cases)** row (**11**, not 14).
 
 - **Swagger-only:** Two PATCH findings check an unrelated response path, four PUT findings overlook existing 202-only operations, and two ResourceHealth findings treat a read-only status response as a tracked resource. BotService and ServiceFabric also use different Swagger and TypeSpec API versions.
 - **TypeSpec-only issues:** Five `ProxyResource` models with an explicit `location` property (`ExportPipeline`, `ImportPipeline`, `FabricShortcut` lacking PATCH in preview; `EventHubs/AuthorizationRule`, `ServiceBus/SBAuthorizationRule` lacking PUT on read-only disaster-recovery alias paths) are selected because the rule checks `location` rather than `TrackedResource` kind ([Azure/typespec-azure#6305](https://github.com/Azure/typespec-azure/issues/6305)).
