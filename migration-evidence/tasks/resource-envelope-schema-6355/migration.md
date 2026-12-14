@@ -1,40 +1,42 @@
 # Resource envelope schema — public ARM coverage
 
-**Status: incomplete.** Snapshot 2026-12-14T07:25:57.868Z. This is an enablement-phase evidence report, not an enablement change or approved parity claim. It replaces neither the full eligible-population requirement in [#6355](https://github.com/Azure/typespec-azure/issues/6355) nor its parent [#6344](https://github.com/Azure/typespec-azure/issues/6344).
+**Status: incomplete.** Snapshot 2026-12-14T07:47:08.413Z. This is an enablement-phase evidence report, not an enablement change or approved parity claim. It replaces neither the full eligible-population requirement in [#6355](https://github.com/Azure/typespec-azure/issues/6355) nor its parent [#6344](https://github.com/Azure/typespec-azure/issues/6344).
 
 ## Gap disposition
 
 | Disposition | Swagger observed cases | TypeSpec observed cases | Evidence / next check |
 | --- | ---: | ---: | --- |
-| Swagger false positives | 2 | 0 | [Resource Health collection/operation wrappers](cases.md#resource-health-three-reproduced-swagger-identity-findings) |
-| Policy unresolved | 1 | 0 | Resource Health `current` status singleton: confirm ARM policy |
-| Provisional direction; comparison still needs investigation | 0 | 0 | Verify candidate mapping, exact model/route/scope, selected Swagger version, and suppression |
+| Swagger false positives | 14 | 0 | [Resource Health](cases.md#resource-health-three-reproduced-swagger-identity-findings), [Advisor and API Management](cases.md#advisor-and-api-management-collection-wrappers) non-resource responses |
+| Policy unresolved | 2 | 0 | Confirm ARM policy for Resource Health `current` and API Management quota-period counters |
+| Provisional direction; comparison still needs investigation | 3 | 0 | Verify candidate mapping, exact model/route/scope, selected Swagger version, and suppression |
 | Possible overlap; not a confirmed match | 0 | 0 | Match actual property behavior, resource identity, and contract rather than project counts |
-| Counterpart unassessed; direction unknown | 0 | 0 | Do not interpret a missing, failed, or unrun counterpart as zero |
+| Counterpart unassessed; direction unknown | 0 | 93 | Do not interpret a missing, failed, or unrun counterpart as zero |
 
-**Unresolved observed cases:** 1 Swagger and 0 TypeSpec. This includes observed findings whose counterpart is unassessed; it does not include unassessed inputs with no observation. Only the directly investigated Resource Health targets are assigned a bounded disposition here. A count of additional confirmed migration defects is not established. See the [case evidence](cases.md) and [diagnostic ledger](diagnostic-ledger.csv).
+**Unresolved observed cases:** 5 Swagger and 93 TypeSpec. This includes observed findings whose counterpart is unassessed; it does not include unassessed inputs with no observation. Only directly investigated targets are assigned a bounded disposition here. A count of additional confirmed migration defects is not established. See the [case evidence](cases.md) and [diagnostic ledger](diagnostic-ledger.csv).
 
 ## Scope and run
 
-Specs: [`9996ffa6a62e665a11e5acb40beee696ab46c5b5`](https://github.com/Azure/azure-rest-api-specs/tree/9996ffa6a62e665a11e5acb40beee696ab46c5b5). Candidate: [merged #6164](https://github.com/Azure/typespec-azure/pull/6164), source `60dc16ca36e463713ef2b3f69d4f5280edb92584`, isolated ARM development build on core `123e997958ced3b632caa0a4486e306d1487ca82`. See [inventory rules, exact artifact hash, validator pins, controls and reuse checks](scope.md). Only inventory/dependencies were reused; no previously observed diagnostics were attributed to the fresh run. TypeSpec ran on declarations with source suppressions retained. AutoRest ran explicit documents without README directives. This is not suppression-inclusive or version-matched parity evidence.
+Specs: [`9996ffa6a62e665a11e5acb40beee696ab46c5b5`](https://github.com/Azure/azure-rest-api-specs/tree/9996ffa6a62e665a11e5acb40beee696ab46c5b5). Candidate: [merged #6164](https://github.com/Azure/typespec-azure/pull/6164), source `60dc16ca36e463713ef2b3f69d4f5280edb92584`, isolated ARM development build on core `123e997958ced3b632caa0a4486e306d1487ca82`. See [inventory rules, exact artifact hash, validator pins, controls and reuse checks](scope.md). Swagger assessed roots: 40 run by this task, 0 from the independently audited even-ID shard, 0 rejected on provenance/compatibility. No historical or implicit-core findings were included. TypeSpec ran on declarations with source suppressions retained. AutoRest ran explicit documents without README directives. This is not suppression-inclusive or version-matched parity evidence.
 
 | Candidate input | Inventory | Assessed | Failed | Unrun |
 | --- | ---: | ---: | ---: | ---: |
-| Provisional ARM TypeSpec projects | 497 | 161 | 0 | 336 |
-| Eligibility-uncertain TypeSpec entrypoints (separate) | 14 | 0 | 3 | 11 |
-| Path-bearing Swagger roots (including unmapped) | 1046 | 1 | 0 | 1045 |
+| Independent ARM TypeSpec projects under the selection policy | 497 | 497 | 0 | 0 |
+| Non-independent TypeSpec entrypoints explored separately | 14 | 1 | 13 | 0 |
+| Path-bearing Swagger roots (including unmapped) | 1046 | 40 | 0 | 1006 |
 
-1 provisional project mappings had TypeSpec and all their inferred roots assessed; 496 did not. 296 Swagger roots lack an inferred TypeSpec mapping, irrespective of validator outcome. Mapping and API-version correspondence are not generally proven. Resource Health was verified at the named route/model boundary in [case evidence](cases.md), not through a complete version projection. The selection audit also retains alternate config and non-root reference candidates.
+11 provisional project mappings had TypeSpec and all their inferred roots assessed; 486 did not. 296 Swagger roots lack an inferred TypeSpec mapping, irrespective of validator outcome. Mapping and API-version correspondence are not generally proven. Resource Health was verified at the named route/model boundary in [case evidence](cases.md), not through a complete version projection. The selection audit also retains alternate config and non-root reference candidates.
 
 ## Diagnostic reconciliation
 
 | Measure | Swagger | TypeSpec |
 | --- | ---: | ---: |
-| Raw target diagnostics from assessed executions | 3 | 0 |
-| Grouped observed targets | 3 | 0 |
+| Raw target diagnostics from assessed executions | 19 | 93 |
+| Identity raw diagnostics | 19 | 93 |
+| Tags raw diagnostics | 0 | 0 |
+| Grouped observed targets | 19 | 93 |
 | Targets on failed runs (not counted above) | 0 | 0 |
 
-Signed raw difference (Swagger minus TypeSpec): **3**; it is not a gap count. Swagger grouping uses source document, rule and exact JSON target, preserving the API version. TypeSpec groups by project, declaration location and behavior. Swagger raw emissions from secondary documents: 0; unattributed: 0. No unverified overlaps were counted as shared cases.
+Signed raw difference (Swagger minus TypeSpec): **-74**; it is not a gap count. Swagger grouping uses source document, rule and exact JSON target, preserving the API version. TypeSpec groups by project, declaration location and behavior. Swagger raw emissions with a logged secondary source: 0; without a logged source: 8. Of source-less observations, 8 matched a unique definition and line in hash-verified input/reference files. Native findings from exploratory non-population entrypoints: 0, excluded above. No unverified overlaps were counted as shared cases.
 
 ## Function-level coverage
 
